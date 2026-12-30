@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eef2ff">
+<title>Односоставные предложения · Русский язык, 8 класс · Интерактивная презентация</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1f2a44; --muted:#5b6b84;
+    --primary:#4f46e5; --indigo:#6366f1;
+    --radius:22px;
+    --shadow:0 12px 32px rgba(79,70,229,.13);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{font-size:16px}
+  body{
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    color:var(--ink); min-height:100vh; -webkit-font-smoothing:antialiased;
+    background:linear-gradient(160deg,#eef2ff 0%,#f6f3ff 45%,#fdf2f8 100%);
+  }
+  button{font-family:inherit}
+
+  /* ---------- декоративный фон ---------- */
+  .bg-fx{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+  .blob{position:absolute;border-radius:50%;filter:blur(90px);animation:float 20s ease-in-out infinite alternate}
+  .b1{width:520px;height:520px;background:#c7d2fe;top:-140px;left:-120px;opacity:.55}
+  .b2{width:460px;height:460px;background:#fbcfe8;bottom:-160px;right:-100px;opacity:.5;animation-delay:-6s}
+  .b3{width:420px;height:420px;background:#bae6fd;top:38%;left:55%;opacity:.35;animation-delay:-12s}
+  @keyframes float{from{transform:translate(0,0) scale(1)}to{transform:translate(46px,34px) scale(1.07)}}
+
+  /* ---------- каркас ---------- */
+  .app{position:relative;z-index:1;height:100vh;height:100dvh;display:flex;flex-direction:column}
+  .topbar{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:11px 22px;background:rgba(255,255,255,.72);backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(99,102,241,.12);
+  }
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .brand-mark{width:36px;height:36px;flex:0 0 auto;border-radius:11px;background:linear-gradient(135deg,#6366f1,#a855f7);
+    display:grid;place-items:center;color:#fff;font-size:1.1rem;box-shadow:0 8px 18px rgba(124,58,237,.35)}
+  .brand b{font-family:'Nunito';font-size:.98rem;line-height:1.15;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand small{display:block;font-weight:600;color:var(--muted);font-size:.72rem}
+  .progressbox{display:flex;align-items:center;gap:12px}
+  #slideLabel{font-size:.85rem;font-weight:700;color:var(--muted);white-space:nowrap}
+  .pbar{width:150px;height:10px;border-radius:999px;background:rgba(99,102,241,.15);overflow:hidden}
+  #progressFill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#6366f1,#a855f7,#ec4899);
+    transition:width .5s cubic-bezier(.22,1,.36,1)}
+
+  #deck{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;padding:26px 20px 44px}
+  #deck::-webkit-scrollbar{width:10px}
+  #deck::-webkit-scrollbar-thumb{background:rgba(99,102,241,.25);border-radius:999px}
+
+  .navbar{
+    flex:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;
+    padding:11px 18px;background:rgba(255,255,255,.72);backdrop-filter:blur(16px);
+    border-top:1px solid rgba(99,102,241,.12);
+  }
+  .dots{display:flex;gap:8px;justify-self:center}
+  .dot{width:10px;height:10px;border-radius:999px;border:none;background:rgba(99,102,241,.25);cursor:pointer;transition:.3s;padding:0}
+  .dot.on{width:28px;background:linear-gradient(90deg,#6366f1,#a855f7)}
+  #nextBtn{justify-self:end}
+
+  /* ---------- слайды ---------- */
+  .slide{display:none}
+  .slide.active{display:block}
+  .slide-inner{max-width:1060px;margin:0 auto;animation:slideIn .55s cubic-bezier(.22,1,.36,1) both}
+  @keyframes slideIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+  /* ---------- типографика ---------- */
+  h1{font-family:'Nunito';font-weight:900;font-size:clamp(2.3rem,6.5vw,3.8rem);line-height:1.12;letter-spacing:-.5px}
+  .slide h2{font-family:'Nunito';font-weight:900;font-size:clamp(1.55rem,3.4vw,2.25rem);line-height:1.2;letter-spacing:-.3px}
+  .grad-text{background:linear-gradient(90deg,#6366f1,#a855f7,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .lead{font-size:1.13rem;color:var(--muted);line-height:1.65}
+  .sub{color:var(--muted);font-size:1.05rem;margin-top:4px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;
+    background:rgba(99,102,241,.12);color:var(--primary);font-weight:800;font-size:.82rem;letter-spacing:.5px;text-transform:uppercase}
+  .muted{color:var(--muted)}
+  .src{color:var(--muted);font-size:.85rem;font-weight:500}
+  .hl{background:#fef3c7;color:#92400e;font-weight:700;padding:0 5px;border-radius:5px;
+    box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+  /* ---------- компоненты ---------- */
+  .card{background:rgba(255,255,255,.84);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.85);
+    border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .badge{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;font-weight:800;font-size:.85rem;color:#fff}
+  .c1{background:#6366f1}.c2{background:#0d9488}.c3{background:#d97706}.c4{background:#0284c7}.c5{background:#e11d48}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:999px;
+    font-weight:700;font-size:1rem;border:none;cursor:pointer;transition:.25s;user-select:none}
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;box-shadow:0 10px 24px rgba(99,102,241,.35)}
+  .btn-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 30px rgba(99,102,241,.45)}
+  .btn-ghost{background:#fff;color:var(--primary);border:1.5px solid rgba(99,102,241,.4)}
+  .btn-ghost:hover:not(:disabled){background:rgba(99,102,241,.06)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.big{padding:16px 36px;font-size:1.15rem}
+  .btn.small{padding:9px 18px;font-size:.9rem}
+  button:focus-visible,.acc-head:focus-visible{outline:3px solid rgba(99,102,241,.4);outline-offset:2px;border-radius:12px}
+
+  .head{display:flex;gap:16px;align-items:center;margin-bottom:4px}
+  .type-emoji{flex:0 0 auto;width:66px;height:66px;border-radius:20px;display:grid;place-items:center;font-size:2rem;color:#fff;
+    box-shadow:0 10px 24px rgba(31,42,68,.14)}
+  .th1{background:linear-gradient(135deg,#818cf8,#4f46e5)}
+  .th2{background:linear-gradient(135deg,#2dd4bf,#0d9488)}
+  .th3{background:linear-gradient(135deg,#fbbf24,#d97706)}
+  .th4{background:linear-gradient(135deg,#38bdf8,#0284c7)}
+  .th5{background:linear-gradient(135deg,#fb7185,#e11d48)}
+
+  .rule{border:1.5px solid #c7d2fe;border-radius:18px;padding:18px 20px;margin-top:16px;font-size:1.08rem;line-height:1.65}
+  .rule-label{font-size:.76rem;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--primary);margin-bottom:6px}
+  .rule.t1{background:linear-gradient(135deg,#eef2ff,#fff)}
+  .rule.t2{background:linear-gradient(135deg,#f0fdfa,#fff);border-color:#99f6e4}
+  .rule.t3{background:linear-gradient(135deg,#fffbeb,#fff);border-color:#fde68a}
+  .rule.t4{background:linear-gradient(135deg,#f0f9ff,#fff);border-color:#bae6fd}
+  .rule.t5{background:linear-gradient(135deg,#fff1f2,#fff);border-color:#fecdd3}
+  .note{display:flex;gap:10px;align-items:flex-start;background:#fff7ed;border:1.5px solid #fdba74;border-radius:14px;
+    padding:12px 16px;margin-top:14px;font-size:.98rem;line-height:1.55}
+
+  /* аккордеоны */
+  .acc-list{display:grid;gap:12px;margin-top:16px}
+  .acc{border:1.5px dashed rgba(99,102,241,.35);border-radius:16px;background:rgba(255,255,255,.7);overflow:hidden;transition:.3s}
+  .acc:hover{background:#fff}
+  .acc.open{border-style:solid;border-color:#c7d2fe;background:#fff;box-shadow:var(--shadow)}
+  .acc-head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:15px 18px;font-weight:700;font-size:1.02rem;color:var(--ink);background:none;border:none;cursor:pointer;text-align:left}
+  .acc-head .chev{transition:transform .35s;color:var(--primary);flex:0 0 auto}
+  .acc.open .chev{transform:rotate(180deg)}
+  .acc-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+  .acc-body-in{padding:2px 18px 18px;font-size:.99rem;line-height:1.6}
+
+  .ex{background:rgba(99,102,241,.06);border-left:4px solid var(--indigo);border-radius:12px;
+    padding:11px 15px;margin:10px 0;font-size:1.06rem;line-height:1.55}
+  .ex.t2{border-color:#0d9488;background:rgba(13,148,136,.06)}
+  .ex.t3{border-color:#d97706;background:rgba(217,119,6,.07)}
+  .ex.t4{border-color:#0284c7;background:rgba(2,132,199,.06)}
+  .ex.t5{border-color:#e11d48;background:rgba(225,29,72,.05)}
+  .form-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed rgba(99,102,241,.2)}
+  .form-row:last-child{border-bottom:none}
+  .form-tag{flex:0 0 128px;text-align:center;font-size:.76rem;font-weight:800;color:var(--primary);
+    background:rgba(99,102,241,.1);padding:5px 8px;border-radius:999px;line-height:1.3}
+  .form-row > div{flex:1;padding-top:1px}
+  .step{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+  .step-n{width:28px;height:28px;flex:0 0 auto;border-radius:50%;background:rgba(99,102,241,.12);color:var(--primary);
+    font-weight:800;display:grid;place-items:center;font-size:.9rem}
+  .hint-list{list-style:none}
+  .hint-list li{display:flex;gap:10px;margin:9px 0;line-height:1.55}
+  .hint-list li::before{content:'•';color:var(--primary);font-weight:900;font-size:1.1rem;line-height:1.4}
+
+  /* карточки-открытки на слайде 2 */
+  .reveal{display:block;width:100%;text-align:left;cursor:pointer;border:2px solid rgba(99,102,241,.22);
+    background:#fff;border-radius:16px;padding:16px 18px;transition:.25s;font-size:inherit;color:inherit}
+  .reveal:hover{border-color:#818cf8;transform:translateY(-2px);box-shadow:0 10px 22px rgba(99,102,241,.12)}
+  .reveal.open{background:rgba(255,255,255,.97);border-style:solid}
+  .reveal-s{font-family:'Nunito';font-weight:800;font-size:1.12rem}
+  .reveal-hint{display:block;font-size:.8rem;color:var(--muted);margin-top:6px}
+  .reveal.open .reveal-hint{display:none}
+  .reveal-a{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(99,102,241,.3);font-size:.95rem;line-height:1.55}
+  .reveal.open .reveal-a{display:block;animation:fadeIn .3s both}
+
+  /* дерево видов */
+  .tree{margin-top:18px}
+  .tree-top{text-align:center}
+  .tree-root{display:inline-block;font-family:'Nunito';font-weight:900;font-size:1.18rem;background:rgba(99,102,241,.1);
+    padding:10px 20px;border-radius:14px;color:var(--primary)}
+  .tree-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .tree-col{border:2px dashed rgba(99,102,241,.25);border-radius:16px;padding:14px}
+  .tree-head{font-weight:800;font-size:1.05rem;text-align:center;padding:9px;border-radius:12px;color:#fff}
+  .tree-head.verb{background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+  .tree-head.nom{background:linear-gradient(135deg,#fb7185,#e11d48)}
+  .tree-note{text-align:center;color:var(--muted);font-size:.9rem;margin:8px 0}
+  .tree-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+
+  /* вкладки слайда 8 */
+  .tabs{display:flex;gap:10px;margin:18px 0 2px;flex-wrap:wrap}
+  .tab-btn{padding:10px 22px;border-radius:999px;border:2px solid transparent;background:rgba(99,102,241,.08);
+    font-weight:700;color:var(--muted);cursor:pointer;transition:.25s;font-size:.98rem}
+  .tab-btn:hover{color:var(--primary)}
+  .tab-btn.active{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;box-shadow:0 8px 20px rgba(99,102,241,.3)}
+  .tab-panel{display:none}
+  .tab-panel.active{display:block;animation:fadeIn .35s both}
+
+  /* тест */
+  .quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  #qNum{font-weight:800;color:var(--primary);font-size:.92rem}
+  .qdots{display:inline-flex;margin-left:10px;vertical-align:middle}
+  .qd{width:12px;height:12px;border-radius:50%;background:rgba(99,102,241,.2);display:inline-block;margin-right:5px;transition:.3s}
+  .qd.cur{background:var(--indigo);box-shadow:0 0 0 3px rgba(99,102,241,.25)}
+  .qd.ok{background:#10b981}.qd.bad{background:#ef4444}
+  .quiz-score{font-size:.95rem;color:var(--muted);font-weight:700}
+  .quiz-q{font-family:'Nunito';font-weight:900;font-size:clamp(1.15rem,2.6vw,1.45rem);margin:12px 0 8px;line-height:1.4}
+  .option{display:flex;align-items:center;width:100%;text-align:left;padding:13px 16px;border-radius:14px;
+    border:2px solid rgba(99,102,241,.22);background:#fff;margin:10px 0;cursor:pointer;font-size:1.03rem;
+    font-weight:600;transition:.2s;color:var(--ink)}
+  .option:hover:not(:disabled){border-color:var(--indigo);transform:translateX(4px)}
+  .opt-letter{display:inline-grid;place-items:center;width:26px;height:26px;flex:0 0 auto;border-radius:8px;
+    background:rgba(99,102,241,.12);color:var(--primary);font-weight:800;font-size:.85rem;margin-right:12px}
+  .option.correct{border-color:#10b981;background:#ecfdf5;color:#065f46}
+  .option.correct .opt-letter{background:#10b981;color:#fff}
+  .option.correct::after{content:'✓';margin-left:auto;font-weight:900;color:#10b981}
+  .option.wrong{border-color:#ef4444;background:#fef2f2;color:#7f1d1d}
+  .option.wrong .opt-letter{background:#ef4444;color:#fff}
+  .option.wrong::after{content:'✗';margin-left:auto;font-weight:900;color:#ef4444}
+  .option:disabled{cursor:default}
+  .quiz-feedback{border-radius:14px;padding:14px 18px;font-size:1rem;line-height:1.55;margin-top:8px}
+  .quiz-feedback.show{animation:fadeIn .3s both}
+  .quiz-feedback.good{background:#ecfdf5;border:1.5px solid #10b981;color:#065f46}
+  .quiz-feedback.bad{background:#fef2f2;border:1.5px solid #ef4444;color:#7f1d1d}
+  .quiz-feedback.hidden{display:none}
+  #qNext{margin-top:14px}
+  .result{text-align:center;padding:16px 6px;animation:fadeIn .45s both}
+  .result-emoji{font-size:3.4rem;line-height:1}
+  .result h3{font-family:'Nunito';font-weight:900;font-size:1.6rem;margin:10px 0 4px}
+  .score-pill{display:inline-block;background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;font-weight:800;
+    padding:8px 24px;border-radius:999px;margin:6px 0 14px;font-size:1.15rem}
+  .result p{color:var(--muted);max-width:540px;margin:0 auto 18px;line-height:1.6}
+
+  /* мини-игра */
+  .game-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+  .game-col{display:flex;flex-direction:column;gap:10px}
+  .col-title{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);text-align:center}
+  .g-item{display:flex;align-items:center;gap:8px;text-align:left;padding:12px 14px;border-radius:14px;
+    border:2px solid rgba(99,102,241,.22);background:#fff;cursor:pointer;font-weight:600;font-size:.98rem;transition:.2s;color:var(--ink)}
+  .g-item:hover:not(:disabled){border-color:var(--indigo)}
+  .g-item.sel{border-color:var(--indigo);background:rgba(99,102,241,.08);transform:scale(1.02)}
+  .g-item.done{background:#ecfdf5;border-color:#10b981;color:#065f46;pointer-events:none;opacity:.85}
+  .g-item.err{animation:shake .45s;border-color:#ef4444;background:#fef2f2}
+  .g-ok{margin-left:auto;font-weight:900;color:#10b981}
+  .g-dot{width:12px;height:12px;border-radius:50%;flex:0 0 auto}
+  .g-type.t1{border-color:#c7d2fe}.g-type.t2{border-color:#99f6e4}.g-type.t3{border-color:#fde68a}
+  .g-type.t4{border-color:#bae6fd}.g-type.t5{border-color:#fecdd3}
+  .g-type.t1 .g-dot{background:#6366f1}.g-type.t2 .g-dot{background:#0d9488}.g-type.t3 .g-dot{background:#d97706}
+  .g-type.t4 .g-dot{background:#0284c7}.g-type.t5 .g-dot{background:#e11d48}
+  .game-meta{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+  @keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
+
+  /* таблица */
+  .table-wrap{overflow-x:auto;border-radius:20px;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.85);
+    box-shadow:var(--shadow);margin-top:18px}
+  table.summary{width:100%;border-collapse:separate;border-spacing:0;min-width:680px}
+  .summary th{background:rgba(99,102,241,.12);padding:12px 14px;text-align:left;font-size:.76rem;
+    letter-spacing:.7px;text-transform:uppercase;color:var(--primary)}
+  .summary td{padding:13px 14px;border-bottom:1px solid rgba(99,102,241,.12);vertical-align:top;font-size:.97rem;line-height:1.5}
+  .summary tr:last-child td{border-bottom:none}
+  .summary tbody tr:hover td{background:rgba(99,102,241,.045)}
+  .summary td:first-child{white-space:nowrap;font-weight:800}
+
+  .reflect{margin-top:18px}
+  .reflect-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .closing{text-align:center;margin-top:26px;color:var(--muted)}
+  .closing .quote{font-family:'Nunito';font-weight:800;font-size:1.08rem;color:var(--ink);margin-bottom:14px}
+
+  .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:5vh 8px 4vh}
+  .hero .lead{max-width:660px}
+  .type-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:780px}
+  .hero-meta{font-size:.9rem;color:var(--muted)}
+
+  .hidden{display:none!important}
+
+  /* ---------- адаптивность ---------- */
+  @media (max-width:860px){
+    .grid2,.tree-cols,.game-grid{grid-template-columns:1fr}
+    .pbar{width:100px}
+    #slideLabel{display:none}
+  }
+  @media (max-width:560px){
+    #deck{padding:18px 12px 32px}
+    .topbar{padding:10px 14px}
+    .brand small{display:none}
+    .card{padding:16px}
+    .type-emoji{width:54px;height:54px;font-size:1.6rem;border-radius:16px}
+    .btn{padding:11px 20px;font-size:.95rem}
+    .btn.big{padding:15px 30px;font-size:1.05rem}
+    .dots{gap:6px}
+    .dot{width:8px;height:8px}
+    .dot.on{width:20px}
+    .form-tag{flex-basis:112px}
+    .hero{padding:22px 4px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-fx" aria-hidden="true">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+</div>
+
+<div class="app">
+
+  <!-- ======== ВЕРХНЯЯ ПАНЕЛЬ ======== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">📖</div>
+      <div>
+        <b>Односоставные предложения</b>
+        <small>Русский язык · 8 класс</small>
+      </div>
+    </div>
+    <div class="progressbox">
+      <span id="slideLabel">Слайд 1 из 9</span>
+      <div class="pbar"><div id="progressFill"></div></div>
+    </div>
+  </header>
+
+  <!-- ======== СЛАЙДЫ ======== -->
+  <main id="deck">
+
+    <!-- СЛАЙД 1: ТИТУЛЬНЫЙ -->
+    <section class="slide active" id="s1">
+      <div class="slide-inner hero">
+        <span class="kicker">🏛️ Синтаксис · Русский язык · 8 класс</span>
+        <h1>Односоставные <span class="grad-text">предложения</span></h1>
+        <p class="lead">В предложении может быть всего <b>один главный член</b> — и этого достаточно, чтобы передать целую мысль!
+          Сегодня мы научимся безошибочно узнавать пять видов односоставных предложений.</p>
+        <div class="type-chips">
+          <span class="badge c1">🙋 Определённо-личные</span>
+          <span class="badge c2">👥 Неопределённо-личные</span>
+          <span class="badge c3">🌍 Обобщённо-личные</span>
+          <span class="badge c4">🌫️ Безличные</span>
+          <span class="badge c5">🖼️ Назывные</span>
+        </div>
+        <button class="btn btn-primary big" id="startBtn">Начать урок →</button>
+        <p class="hero-meta">⌨️ Листай слайды стрелками ← → · 9 слайдов · внутри тест 📝 и мини-игра 🧩</p>
+      </div>
+    </section>
+
+    <!-- СЛАЙД 2: ПОВТОРЕНИЕ -->
+    <section class="slide" id="s2">
+      <div class="slide-inner">
+        <span class="kicker">⚡ Разминка</span>
+        <h2>Повторяем: двусоставные и односоставные предложения</h2>
+        <p class="sub">Грамматическая основа предложения — подлежащее и сказуемое. А бывает, что главный член всего один…</p>
+
+        <div class="grid2">
+          <div class="card">
+            <span class="badge c1">Двусоставное</span>
+            <p style="margin-top:12px;line-height:1.6">Есть <b>оба главных члена</b>: подлежащее и сказуемое.</p>
+            <div class="ex">«<span class="hl">Наступила</span> тишина.» — подлежащее «тишина», сказуемое «наступила»</div>
+            <div class="ex">«<span class="hl">Я</span> <span class="hl">читаю</span> книгу.» — подлежащее «я», сказуемое «читаю»</div>
+          </div>
+          <div class="card">
+            <span class="badge c5">Односоставное</span>
+            <p style="margin-top:12px;line-height:1.6">Только <b>один главный член</b> — или сказуемое, или подлежащее. Смысл при этом полный!</p>
+            <div class="ex">«<span class="hl">Смеркается</span>.» — только сказуемое</div>
+            <div class="ex">«<span class="hl">Зима</span>.» — только подлежащее</div>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <button class="reveal">
+            <span class="reveal-s">«Лес шумит.»</span>
+            <span class="reveal-hint">👆 нажми, чтобы проверить</span>
+            <span class="reveal-a"><b>Двусоставное.</b> Есть оба главных члена: подлежащее «лес» и сказуемое «шумит».</span>
+          </button>
+          <button class="reveal">
+            <span class="reveal-s">«Вечереет.»</span>
+            <span class="reveal-hint">👆 нажми, чтобы проверить</span>
+            <span class="reveal-a"><b>Односоставное.</b> Только сказуемое «вечереет»: день идёт к вечеру сам по себе, без деятеля.</span>
+          </button>
+          <button class="reveal">
+            <span class="reveal-s">«Наступили холода.»</span>
+            <span class="reveal-hint">👆 нажми, чтобы проверить</span>
+            <span class="reveal-a"><b>Двусоставное.</b> Подлежащее «холода», сказуемое «наступили».</span>
+          </button>
+          <button class="reveal">
+            <span class="reveal-s">«Тишина.»</span>
+            <span class="reveal-hint">👆 нажми, чтобы проверить</span>
+            <span class="reveal-a"><b>Односоставное.</b> Только подлежащее «тишина»: утверждается, что тишина есть.</span>
+          </button>
+        </div>
+
+        <div class="card tree">
+          <div class="tree-top"><span class="tree-root">🌳 Односоставные предложения</span></div>
+          <div class="tree-cols">
+            <div class="tree-col">
+              <div class="tree-head verb">Глагольные</div>
+              <p class="tree-note">главный член — <b>сказуемое</b></p>
+              <div class="tree-chips">
+                <span class="badge c1">🙋 Определённо-личные</span>
+                <span class="badge c2">👥 Неопределённо-личные</span>
+                <span class="badge c3">🌍 Обобщённо-личные</span>
+                <span class="badge c4">🌫️ Безличные</span>
+              </div>
+            </div>
+            <div class="tree-col">
+              <div class="tree-head nom">Именные</div>
+              <p class="tree-note">главный член — <b>подлежащее</b></p>
+              <div class="tree-chips">
+                <span class="badge c5">🖼️ Назывные</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-list">
+          <div class="acc">
+            <button class="acc-head" aria-expanded="false"><span>🧭 Подсказка: как рассуждать при разборе</span><span class="chev">▾</span></button>
+            <div class="acc-body"><div class="acc-body-in">
+              <div class="step"><span class="step-n">1</span><div>Найди <b>грамматическую основу</b> предложения.</div></div>
+              <div class="step"><span class="step-n">2</span><div>Спроси: <b>есть ли подлежащее?</b> <b>есть ли сказуемое?</b></div></div>
+              <div class="step"><span class="step-n">3</span><div>Если главный член только один — предложение <b>односоставное</b>. Определи, чем он выражен, и найди вид в схеме выше.</div></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЛАЙД 3: ОПРЕДЕЛЁННО-ЛИЧНЫЕ -->
+    <section class="slide" id="s3">
+      <div class="slide-inner">
+        <div class="head">
+          <div class="type-emoji th1">🙋</div>
+          <div>
+            <h2>Определённо-личные предложения</h2>
+            <p class="sub">Деятель не назван, но он ясно угадывается — однозначно!</p>
+          </div>
+        </div>
+
+        <div class="rule t1">
+          <div class="rule-label">📌 Правило</div>
+          <p>Односоставные предложения, в которых деятель не назван, но ясно подразумевается. Главный член — <b>сказуемое</b>,
+             выраженное глаголом в форме <b>1-го или 2-го лица</b> изъявительного наклонения (настоящее или будущее время)
+             <b>или в форме повелительного наклонения</b>. Деятель легко восстанавливается: <b>я, мы, ты, вы</b>.</p>
+        </div>
+
+        <div class="acc-list">
+          <div class="acc">
+            <button class="acc-head" aria-expanded="false"><span>💡 Способы выражения главного члена</span><span class="chev">▾</span></button>
+            <div class="acc-body"><div class="acc-body-in">
+              <div class="form-row"><span class="form-tag">1-е л., ед. ч.</span><div><b>пишу, читаю, люблю</b><br>«<span class="hl">Люблю</span> грозу в начале мая» <span class="src">— Ф. И. Тютчев</span></div></div>
+              <div class="form-row"><span class="form-tag">1-е л., мн. ч.</span><div><b>идём, читаем, беседуем</b><br>«<span class="hl">Идём</span> по парку и <span class="hl">беседуем</span>»</div></div>
+              <div class="form-row"><span class="form-tag">2-е л., ед. ч.</span><div><b>идёшь, читаешь, любуешься</b><br>«<span class="hl">Идёшь</span> по осеннему парку и <span class="hl">любуешься</span> листьями»</div></div>
+              <div class="form-row"><span class="form-tag">2-е л., мн. ч.</span><div><b>идёте, читаете</b><br>«Ребята, куда <span class="hl">идёте</span>?»</div></div>
+              <div class="form-row"><span class="form-tag">Повелит. накл.</span><div><b>иди, читайте, береги</b><br>«<span class="hl">Иди</span> прямо и <span class="hl">поверни</span> направо»</div></div>
+            </div></div>
+          </div>
+          <div class="acc">
+            <button class="acc-head" aria-expanded="false"><span>🔍 Как быстро проверить</span><span class="chev">▾</span></button>
+            <div class="acc-body"><div class="acc-body-in">
+              Подставь к предложению местоимения <b>я, мы, ты, вы</b>. Если смысл не меняется и деятель становится совершенно
+              конкретным — перед тобой определённо-личное предложение:<br><br>
+              «Люблю грозу…» → <b>Я</b> люблю грозу. ✔
+            </div></div>
+          </div>
+          <div class="acc">
+            <button class="acc-head" aria-expanded="false"><span>📚 Примеры из литературы</span><span class="chev">▾</span></button>
+            <div class="acc-body"><div class="acc-body-in">
+              <div class="ex">«<span class="hl">Люблю</span> тебя, Петра творенье» <span class="src">— А. С. Пушкин</span></div>
+              <div class="ex">«Что ты <span class="hl">глядишь</span> жадно на дорогу» <span class="src">— Н. А. Некрасов</span></div>
+              <div class="ex">«<span class="hl">Береги</span> честь смолоду» <span class="src">— эпиграф к «Капитанской дочке» А. С. Пушкина</span></div>
+              <div class="ex">«<span class="hl">Жди</span> меня, и <span class="hl">вернусь</span>» <span class="src">— К. М. Симонов</span></div>
+            </div></div>
+          </div>
+          <div class="acc">
+            <button class="acc-head" aria-expanded="false"><span>⚠️ Осторожно!</span><span class="chev">▾</span></button>
+            <div class="acc-body"><div class="acc-body-in">
+              Глаголы в <b>прошедшем времени</b> (пришёл, сказала, читала) <b>не образуют</b> определённо-личных предложений:
+              по прошедшему времени нельзя однозначно установить лицо. Такие предложения — двусоставные или неполные.
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЛАЙД 4: НЕОПРЕДЕЛЁННО-ЛИЧНЫЕ -->
+    <section class="slide" id="s4">
+      <div class="slide-inner">
+        <div class="head">
+          <div class="type-emoji th2">👥</div>
+          <div>
+            <h2>Неопределённо-личные предложения</h2>
+            <p class="sub">Деятель неизвестен — и это неважно! Важен сам факт действия.</p>
+          </div>
+        </div>
+
+        <div class="rule t2">
+          <div class="rule-label">📌 Правило</div>
+          <p>Односоставные предложения, обозначающие действие неопределённого лица: деятель не назван и точно неизвестен.
+             Главный член — <b>сказуемое</b> в форме <b>3-го лица мн. ч.</b> настоящего или будущего времени либо
+             в форме <b>мн. ч. прошедшего времени</b> (а также условного наклонения).</p>
+        </div>
+
+        <div class="acc-list">
+          <div class="acc">
+            <button class="acc-head" aria-expanded="false"><span>💡 Способы выражения главного члена</span><span class="chev">▾</span></button>
+            <div class="acc-body"><div class="acc-body-in">
+              <div class="form-row"><span class="form-tag">3-е л., мн. ч.<br>наст./буд. вр.</span><div><b>говорят, принесут, забудут</b><br>«Об этом скоро <span class="hl">забудут</span>»</div></div>
+              <div class="form-row"><span class="form-tag">Мн. ч.<br>прош. времени</span><div><b>постучали, шумели, объявили</b><br>«В дверь <span class="hl">постучали</span>»</div></div>
+              <div class="form-row"><span class="form-tag">Мн. ч.<br>условное накл.</span><div><b>посоветовали бы, сказали бы</b><br>«Ему <span class="hl">посоветовали</span> бы отдохнуть»</div></div>
+            </div></div>
+          </div>
+          <div class="acc">
+            <button class="acc-head" aria-expanded="false"><span>🕵️ Когда так говорят?</span><span class="chev">▾</span></button>
+            <div class="acc-body"><div class="acc-body-in">
+              <ul class="hint-list">
+                <li>деятель <b>неизвестен</b>: «В дверь постучали»;</li>
+                <li>деятель <b>неважен</b>, важен сам факт действия: «В доме много читают»;</li>
+                <li>действие совершает <b>неопределённая группа людей</b>: «По радио объявили прогноз погоды».</li>
+              </ul>
+            </div></div>
+          </div>
+          <div class="acc">
+            <button class="acc-head" aria-expanded="false"><span>📚 Примеры</span><span class="chev">▾</span></button>
+            <div class="acc-body"><div class="acc-body-in">
+              <div class="ex t2">«В соседнем доме <span class="hl">шумели</span> всю ночь»</div>
+              <div class="ex t2">«Мне там не <span class="hl">поверят</span>»</div>
+              <div class="ex t2">«В деревне рано <span class="hl">встают</span>»</div>
+              <div class="ex t2">«Тебя <span class="hl">ждут</span>»</div>
+            </div></div>
+          </div>
+          <div class="acc">
+            <button class="acc-head" aria-expanded="false"><span>⚠️ Не перепутай!</span><span class="chev">▾</span></button>
+            <div class="acc-body"><div class="acc-body-in">
+              «<b>Мы идём</b>», «<b>вы читаете</b>» — двусоставные предложения: деятель назван местоимением.
+              А вот «<b>идут</b>», «<b>читают</b>» без подлежащего — неопределённо-личные: деятель неизвестен.
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЛАЙД 5: ОБОБЩЁННО-ЛИЧНЫЕ -->
+    <section class="slide" id="s5">
+      <div class="slide-inner">
+        <div class="head">
+          <div class="type-emoji th3">🌍</div>
+          <div>
+            <h2>Обобщённо-личные предложения</h2>
+            <p class="sub">Действие относится ко всем: и к тебе, и ко мне, и к любому человеку.</p>
+          </div>
+        </div>
+
+        <div class="rule t3">
+          <div class="rule-label">📌 Правило</div>
+          <p>В таких предложениях деятель мыслится <b>обобщённо</b>: действие относится к любому человеку, ко всем.
+             Главный член — сказуемое в форме <b>2-го лица ед. ч.</b> (настоящее или будущее время) или
+             в <b>повелительном наклонении</b>; реже — в форме <b>3-го лица мн. ч.</b>
+             Обобщённо-личные предложения особенно часто встречаются в <b>пословицах, поговорках и афоризмах</b>.</p>
+        </div>
+
+        <div class="acc-list">
+          <div class="acc">
+            <button class="acc-head" aria-expanded="false"><span>💡 Способы выражения главного члена</span><span class="chev">▾</span></button>
+            <div class="acc-body"><div class="acc-body-in">
+              <div class="form-row"><span class="form-tag">2-е л., ед. ч.</span><div><b>сеешь, пожнёшь, знаешь</b><br>«Что <span class="hl">посеешь</span>, то и <span class="hl">пожнёшь</span>»</div></div>
+              <div class="form-row"><span class="form-tag">Повелит. накл.</span><div><b>живи, учись</b><br>«Век <span class="hl">живи</span> — век <span class="hl">учись</span>»</div></div>
+              <div class="form-row"><span class="form-tag">3-е л., мн. ч.</span><div><b>считают</b><br>«Цыплят по осени <span class="hl">считают</span>»</div></div>
+            </div></div>
+          </div>
+          <div class="acc">
+            <button class="acc-head" aria-expanded="false"><span>🗣️ Пословицы и афоризмы</span><span class="chev">▾</span></button>
+            <div class="acc-body"><div class="acc-body-in">
+              <div class="ex t3">«Без труда не <span class="hl">вынешь</span> и рыбку из пруда»</div>
+              <div class="ex t3">«<span class="hl">Любишь</span> кататься — <span class="hl">люби</span> и саночки возить»</div>
+              <div class="ex t3">«Слезами горю не <span class="hl">поможешь</span>»</div>
+              <div class="ex t3">«Слово не воробей: <span class="hl">вылетит</span> — не <span class="hl">поймаешь</span>»</div>
+            </div></div>
+          </div>
+          <div class="acc">
+            <button class="acc-head" aria-expanded="false"><span>🔗 Как отличить от определённо-личных</span><span class="chev">▾</span></button>
+            <div class="acc-body"><div class="acc-body-in">
+              Сравни: «<b>Люблю</b> грозу…» — речь о конкретном «я». А «<b>Любишь</b> кататься…» — речь о <b>любом</b> человеке,
+              включая слушателя. Проверь себя: если деятель — «все люди, всегда», предложение обобщённо-личное.
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЛАЙД 6: БЕЗЛИЧНЫЕ -->
+    <section class="slide" id="s6">
+      <div class="slide-inner">
+        <div class="head">
+          <div class="type-emoji th4">🌫️</div>
+          <div>
+            <h2>Безличные предложения</h2>
+            <p class="sub">Действие или состояние существует само по себе — без деятеля.</p>
+          </div>
+        </div>
+
+        <div class="rule t4">
+          <div class="rule-label">📌 Правило</div>
+          <p>Односоставные предложения, в которых утверждается <b>независимое действие или состояние</b> — без участия деятеля.
+             Главный признак: подставить подлежащее (кто? что?) <b>невозможно в принципе</b>. Главный член — <b>сказуемое</b>.</p>
+        </div>
+
+        <div class="acc-list">
+          <div class="acc">
+            <button class="acc-head" aria-expanded="false"><span>💡 Способы выражения сказуемого</span><span class="chev">▾</span></button>
+            <div class="acc-body"><div class="acc-body-in">
+              <div class="form-row"><span class="form-tag">Безличный глагол</span><div>«<span class="hl">Смеркает</span>. <span class="hl">Знобит</span>. Мне <span class="hl">нездоровится</span>.»</div></div>
+              <div class="form-row"><span class="form-tag">Личный глагол<br>в значении безличного</span><div>«Ветром <span class="hl">сорвало</span> крышу. <span class="hl">Пахнет</span> сеном.»</div></div>
+              <div class="form-row"><span class="form-tag">Слово категории<br>состояния</span><div>«На улице <span class="hl">холодно</span>. Мне <span class="hl">весело</span>. <span class="hl">Пора</span> домой.»</div></div>
+              <div class="form-row"><span class="form-tag">Инфинитив</span><div>«<span class="hl">Быть</span> дождю! <span class="hl">Молчать</span>! Хочу <span class="hl">учиться</span>.»</div></div>
+              <div class="form-row"><span class="form-tag">Слово «нет»</span><div>«<span class="hl">Нет</span> свободной минуты. <span class="hl">Нет</span> ни облачка.»</div></div>
+            </div></div>
+          </div>
+          <div class="acc">
+            <button class="acc-head" aria-expanded="false"><span>📚 Примеры</span><span class="chev">▾</span></button>
+            <div class="acc-body"><div class="acc-body-in">
+              <div class="ex t4">«<span class="hl">Мне грустно и легко</span>: печаль моя светла…» <span class="src">— А. С. Пушкин</span></div>
+              <div class="ex t4">«Уже <span class="hl">смеркалось</span>»</div>
+              <div class="ex t4">«Хорошо <span class="hl">плыть</span> по вечерней реке»</div>
+              <div class="ex t4">«Летом в городе <span class="hl">жарко</span>»</div>
+            </div></div>
+          </div>
+          <div class="acc">
+            <button class="acc-head" aria-expanded="false"><span>🤔 Как проверить</span><span class="chev">▾</span></button>
+            <div class="acc-body"><div class="acc-body-in">
+              Попробуй подставить подлежащее: «Смеркает» — <i>кто</i> смеркает? <i>что</i> смеркает? Ничего не подходит!
+              Значит, предложение <b>безличное</b>. Это его главный «секрет».
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЛАЙД 7: НАЗЫВНЫЕ -->
+    <section class="slide" id="s7">
+      <div class="slide-inner">
+        <div class="head">
+          <div class="type-emoji th5">🖼️</div>
+          <div>
+            <h2>Назывные предложения</h2>
+            <p class="sub">Один главный член — подлежащее. Картинка, нарисованная словами!</p>
+          </div>
+        </div>
+
+        <div class="rule t5">
+          <div class="rule-label">📌 Правило</div>
+          <p>Односоставные предложения, в которых главный член — <b>подлежащее</b>, выраженное существительным
+             (или другим именем) в <b>именительном падеже</b>. Назывное предложение <b>утверждает бытие</b> —
+             наличие, существование предмета или явления. Сказуемого-глагола здесь нет вообще.</p>
+        </div>
+
+        <div class="acc-list">
+          <div class="acc">
+            <button class="acc-head" aria-expanded="false"><span>💡 Главный член — подлежащее</span><span class="chev">▾</span></button>
+            <div class="acc-body"><div class="acc-body-in">
+              Подлежащее может включать частицы <b>вот</b>, <b>вон</b>, <b>это</b>: «<span class="hl">Вот и школа</span>»,
+              «<span class="hl">Вон</span> наша речка». Возможны и оценочные частицы: «<span class="hl">Что за</span> погода!»
+            </div></div>
+          </div>
+          <div class="acc">
+            <button class="acc-head" aria-expanded="false"><span>📷 Где встречаются</span><span class="chev">▾</span></button>
+            <div class="acc-body"><div class="acc-body-in">
+              <ul class="hint-list">
+                <li>описания природы в начале текста — создают эффект «мгновенного снимка»;</li>
+                <li>заголовки и подписи: «Зима», «Праздник последнего звонка»;</li>
+                <li>реплики-наблюдения в живой речи: «Тишина…».</li>
+              </ul>
+            </div></div>
+          </div>
+          <div class="acc">
+            <button class="acc-head" aria-expanded="false"><span>📚 Примеры</span><span class="chev">▾</span></button>
+            <div class="acc-body"><div class="acc-body-in">
+              <div class="ex t5">«<span class="hl">Ночь</span>. <span class="hl">Улица</span>. <span class="hl">Фонарь</span>. <span class="hl">Аптека</span>.» <span class="src">— А. А. Блок</span></div>
+              <div class="ex t5">«<span class="hl">Мороз и солнце</span>; день чудесный!» <span class="src">— А. С. Пушкин</span></div>
+              <div class="ex t5">«<span class="hl">Зима</span>!.. Крестьянин, торжествуя…» <span class="src">— А. С. Пушкин</span></div>
+              <div class="ex t5">«<span class="hl">Летний вечер</span>. <span class="hl">Тихая река</span>.»</div>
+            </div></div>
+          </div>
+          <div class="acc">
+            <button class="acc-head" aria-expanded="false"><span>⚠️ Отличие от неполных предложений</span><span class="chev">▾</span></button>
+            <div class="acc-body"><div class="acc-body-in">
+              — Кто дежурит? — <b>Лена</b>. Это <b>неполное двусоставное</b> предложение: сказуемое «дежурит»
+              восстановлено из вопроса. А в «<b>Тишина.</b>» глагола нет, и восстановить его нельзя —
+              это <b>назывное</b> предложение.
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЛАЙД 8: ТРЕНАЖЁР + ИГРА -->
+    <section class="slide" id="s8">
+      <div class="slide-inner">
+        <span class="kicker">🎯 Практика</span>
+        <h2>Интерактивный тренажёр</h2>
+        <p class="sub">Определи вид каждого предложения. За правильный ответ — +1 балл. А потом собери пары в мини-игре!</p>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="panel-quiz" role="tab">📝 Тренажёр</button>
+          <button class="tab-btn" data-tab="panel-game" role="tab">🧩 Мини-игра «Собери пары»</button>
+        </div>
+
+        <!-- ТЕСТ -->
+        <div class="tab-panel active" id="panel-quiz">
+          <div class="card">
+            <div class="quiz-top">
+              <div><span id="qNum"></span><span class="qdots" id="qDots"></span></div>
+              <div class="quiz-score">Балл: <b id="qScore">0</b></div>
+            </div>
+            <div id="quizBody">
+              <h3 class="quiz-q" id="qText"></h3>
+              <div id="qOptions"></div>
+              <div id="qFeedback" class="quiz-feedback hidden" aria-live="polite"></div>
+              <button id="qNext" class="btn btn-primary hidden">Следующий вопрос →</button>
+            </div>
+            <div id="quizResult" class="result hidden">
+              <div class="result-emoji" id="resEmoji">🏆</div>
+              <h3>Твой результат</h3>
+              <div class="score-pill" id="resScore"></div>
+              <p id="resMsg"></p>
+              <button class="btn btn-primary" id="qRestart">⟲ Пройти ещё раз</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ИГРА -->
+        <div class="tab-panel" id="panel-game">
+          <div class="card">
+            <h3 style="font-family:'Nunito';font-weight:900;font-size:1.2rem">🧩 Собери пары: предложение → вид</h3>
+            <p class="muted" style="margin-top:6px;line-height:1.55">Нажми на предложение слева, затем — на его вид справа.
+              Цветные точки — как в нашей «палитре» видов!</p>
+            <div class="game-grid">
+              <div class="game-col">
+                <div class="col-title">Предложения</div>
+                <div id="gameSents"></div>
+              </div>
+              <div class="game-col">
+                <div class="col-title">Виды</div>
+                <div id="gameTypes"></div>
+              </div>
+            </div>
+            <div class="game-meta">
+              <span>Ошибочных попыток: <b id="gTries">0</b></span>
+              <button class="btn btn-ghost small" id="gRestart">⟳ Начать заново</button>
+            </div>
+            <div id="gMsg" class="quiz-feedback hidden" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЛАЙД 9: ПАМЯТКА + РЕФЛЕКСИЯ -->
+    <section class="slide" id="s9">
+      <div class="slide-inner">
+        <span class="kicker">🎓 Итоги урока</span>
+        <h2>Итоговая памятка</h2>
+        <p class="sub">Пять видов одним взглядом — перепиши в тетрадь!</p>
+
+        <div class="table-wrap">
+          <table class="summary">
+            <thead>
+              <tr><th>Вид</th><th>Главный член</th><th>Чем выражен</th><th>Пример</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="badge c1">Определённо-личное</span></td>
+                <td>сказуемое</td>
+                <td>глагол 1-го или 2-го лица (наст./буд. время) или повелительное наклонение</td>
+                <td>Люблю грозу в начале мая.</td>
+              </tr>
+              <tr>
+                <td><span class="badge c2">Неопределённо-личное</span></td>
+                <td>сказуемое</td>
+                <td>глагол 3-го лица мн. ч. (наст./буд. время) или мн. ч. прошедшего времени</td>
+                <td>В дверь постучали.</td>
+              </tr>
+              <tr>
+                <td><span class="badge c3">Обобщённо-личное</span></td>
+                <td>сказуемое</td>
+                <td>глагол чаще всего во 2-м лице ед. ч.; типичны для пословиц</td>
+                <td>Без труда не вынешь и рыбку из пруда.</td>
+              </tr>
+              <tr>
+                <td><span class="badge c4">Безличное</span></td>
+                <td>сказуемое</td>
+                <td>безличный глагол, личный глагол в безличном значении, категория состояния, инфинитив, слово «нет»</td>
+                <td>Смеркает. На улице холодно.</td>
+              </tr>
+              <tr>
+                <td><span class="badge c5">Назывное</span></td>
+                <td>подлежащее</td>
+                <td>существительное в именительном падеже</td>
+                <td>Ночь. Улица. Фонарь. Аптека.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card reflect">
+          <h3 style="font-family:'Nunito';font-weight:900;font-size:1.2rem">🪞 Рефлексия: как прошёл урок?</h3>
+          <div class="reflect-btns">
+            <button class="btn btn-ghost" data-r="ok">😄 Всё понятно!</button>
+            <button class="btn btn-ghost" data-r="almost">🤔 Почти всё</button>
+            <button class="btn btn-ghost" data-r="again">💭 Нужно повторить</button>
+          </div>
+          <div id="reflectMsg" class="quiz-feedback hidden" aria-live="polite"></div>
+        </div>
+
+        <div class="closing">
+          <p class="quote">«Смысл предложения — в его главном члене, даже если он один!»</p>
+          <p>Спасибо за работу на уроке! 🎓</p>
+          <button class="btn btn-primary" id="homeBtn" style="margin-top:14px">⟲ Вернуться к началу</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======== НИЖНЯЯ ПАНЕЛЬ ======== -->
+  <footer class="navbar">
+    <button class="btn btn-ghost" id="prevBtn">← Назад</button>
+    <div class="dots" id="dots"></div>
+    <button class="btn btn-primary" id="nextBtn">Далее →</button>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ================= НАВИГАЦИЯ ================= */
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var current = 0;
+  var deck = document.getElementById('deck');
+  var counterLabel = document.getElementById('slideLabel');
+  var fill = document.getElementById('progressFill');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var dotsWrap = document.getElementById('dots');
+  var dots = [];
+
+  slides.forEach(function(_, i){
+    var d = document.createElement('button');
+    d.className = 'dot';
+    d.title = 'Слайд ' + (i + 1);
+    d.setAttribute('aria-label', 'Перейти к слайду ' + (i + 1));
+    d.addEventListener('click', function(){ show(i); });
+    dotsWrap.appendChild(d);
+  });
+  dots = Array.prototype.slice.call(dotsWrap.children);
+
+  function show(i){
+    current = Math.max(0, Math.min(total - 1, i));
+    slides.forEach(function(s, idx){ s.classList.toggle('active', idx === current); });
+    counterLabel.textContent = 'Слайд ' + (current + 1) + ' из ' + total;
+    fill.style.width = ((current + 1) / total * 100) + '%';
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+    dots.forEach(function(d, idx){ d.classList.toggle('on', idx === current); });
+    deck.scrollTop = 0;
+    window.scrollTo(0, 0);
+    // перезапуск анимации появления контента
+    var inner = slides[current].querySelector('.slide-inner');
+    if (inner){
+      inner.style.animation = 'none';
+      void inner.offsetHeight;
+      inner.style.animation = '';
+    }
+  }
+
+  function next(){ show(current + 1); }
+  function prev(){ show(current - 1); }
+
+  prevBtn.addEventListener('click', prev);
+  nextBtn.addEventListener('click', next);
+  document.getElementById('startBtn').addEventListener('click', function(){ show(1); });
+  document.getElementById('homeBtn').addEventListener('click', function(){ show(0); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); prev(); }
+    else if (e.key === 'Home'){ e.preventDefault(); show(0); }
+    else if (e.key === 'End'){ e.preventDefault(); show(total - 1); }
+  });
+
+  /* ================= АККОРДЕОНЫ ================= */
+  document.querySelectorAll('.acc-head').forEach(function(head){
+    head.addEventListener('click', function(){
+      var acc = head.closest('.acc');
+      var body = acc.querySelector('.acc-body');
+      var willOpen = !acc.classList.contains('open');
+      if (willOpen){
+        acc.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+        head.setAttribute('aria-expanded', 'true');
+      } else {
+        body.style.maxHeight = '0px';
+        acc.classList.remove('open');
+        head.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+  window.addEventListener('resize', function(){
+    document.querySelectorAll('.acc.open .acc-body').forEach(function(b){
+      b.style.maxHeight = b.scrollHeight + 'px';
+    });
+  });
+
+  /* ================= КАРТОЧКИ-ОТКРЫТКИ (СЛАЙД 2) ================= */
+  document.querySelectorAll('.reveal').forEach(function(card){
+    card.addEventListener('click', function(){ card.classList.toggle('open'); });
+  });
+
+  /* ================= ВКЛАДКИ (СЛАЙД 8) ================= */
+  document.querySelectorAll('.tab-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.toggle('active', b === btn); });
+      document.querySelectorAll('.tab-panel').forEach(function(p){
+        p.classList.toggle('active', p.id === btn.dataset.tab);
+      });
+    });
+  });
+
+  /* ================= ТЕСТ ================= */
+  var quiz = [
+    {
+      q: '«<b>Люблю</b> грозу в начале мая…» <span class="src">(Ф. И. Тютчев)</span>',
+      options: ['Безличное', 'Определённо-личное', 'Назывное', 'Неопределённо-личное'],
+      correct: 1,
+      explain: 'Сказуемое «люблю» — глагол в форме 1-го лица ед. ч. настоящего времени. Деятель легко восстанавливается: «я».'
+    },
+    {
+      q: '«В дверь <b>постучали</b>.»',
+      options: ['Определённо-личное', 'Обобщённо-личное', 'Неопределённо-личное', 'Безличное'],
+      correct: 2,
+      explain: 'Сказуемое «постучали» — глагол во мн. ч. прошедшего времени. Деятель неизвестен, важен сам факт действия.'
+    },
+    {
+      q: '«На улице быстро <b>темнеет</b>.»',
+      options: ['Назывное', 'Безличное', 'Неопределённо-личное', 'Определённо-личное'],
+      correct: 1,
+      explain: 'Действие происходит само по себе — подставить подлежащее (кто? что?) невозможно. Это признак безличного предложения.'
+    },
+    {
+      q: '«<b>Ночь</b>. <b>Улица</b>. <b>Фонарь</b>. <b>Аптека</b>.» <span class="src">(А. А. Блок)</span>',
+      options: ['Безличное', 'Неопределённо-личное', 'Назывное', 'Определённо-личное'],
+      correct: 2,
+      explain: 'Главный член — подлежащее, выраженное существительными в именительном падеже. Предложение утверждает, что всё это существует.'
+    },
+    {
+      q: '«Без труда не <b>вынешь</b> и рыбку из пруда.» <span class="src">(пословица)</span>',
+      options: ['Обобщённо-личное', 'Определённо-личное', 'Безличное', 'Неопределённо-личное'],
+      correct: 0,
+      explain: 'Сказуемое «вынешь» — форма 2-го лица ед. ч.; действие относится к любому человеку. Такие предложения типичны для пословиц.'
+    }
+  ];
+
+  var qi = 0, score = 0, answered = false;
+  var qNum = document.getElementById('qNum');
+  var qText = document.getElementById('qText');
+  var qOptions = document.getElementById('qOptions');
+  var qFeedback = document.getElementById('qFeedback');
+  var qNext = document.getElementById('qNext');
+  var qDots = document.getElementById('qDots');
+  var qScoreEl = document.getElementById('qScore');
+  var quizBody = document.getElementById('quizBody');
+  var quizResult = document.getElementById('quizResult');
+  var letters = ['А', 'Б', 'В', 'Г', 'Д'];
+
+  quiz.forEach(function(){
+    var s = document.createElement('span');
+    s.className = 'qd';
+    qDots.appendChild(s);
+  });
+  var qds = Array.prototype.slice.call(qDots.children);
+
+  function renderQ(){
+    answered = false;
+    var item = quiz[qi];
+    qNum.textContent = 'Вопрос ' + (qi + 1) + ' из ' + quiz.length;
+    qText.innerHTML = item.q;
+    qScoreEl.textContent = score;
+    qOptions.innerHTML = '';
+    item.options.forEach(function(opt, i){
+      var b = document.createElement('button');
+      b.className = 'option';
+      b.innerHTML = '<span class="opt-letter">' + letters[i] + '</span><span>' + opt + '</span>';
+      b.addEventListener('click', function(){ pick(i); });
+      qOptions.appendChild(b);
+    });
+    qFeedback.className = 'quiz-feedback hidden';
+    qFeedback.innerHTML = '';
+    qNext.classList.add('hidden');
+    qds.forEach(function(d, i){ d.classList.toggle('cur', i === qi); });
+  }
+
+  function pick(i){
+    if (answered) return;
+    answered = true;
+    var item = quiz[qi];
+    var ok = i === item.correct;
+    Array.prototype.forEach.call(qOptions.children, function(b, idx){
+      b.disabled = true;
+      if (idx === item.correct) b.classList.add('correct');
+    });
+    if (!ok){
+      qOptions.children[i].classList.add('wrong');
+    } else {
+      score++;
+    }
+    qScoreEl.textContent = score;
+    qds[qi].classList.remove('cur');
+    qds[qi].classList.add(ok ? 'ok' : 'bad');
+    qFeedback.className = 'quiz-feedback show ' + (ok ? 'good' : 'bad');
+    qFeedback.innerHTML = '<b>' + (ok ? '✅ Верно!' : '❌ Не совсем.') + '</b> ' + item.explain;
+    qNext.classList.remove('hidden');
+    qNext.textContent = (qi === quiz.length - 1) ? 'Показать результат 🏁' : 'Следующий вопрос →';
+  }
+
+  function showResult(){
+    quizBody.classList.add('hidden');
+    quizResult.classList.remove('hidden');
+    var emoji, msg;
+    if (score === 5){ emoji = '🏆'; msg = 'Блестяще! Ты уверенно различаешь все пять видов односоставных предложений.'; }
+    else if (score === 4){ emoji = '🎉'; msg = 'Очень хорошо! Остался всего один шаг до идеального результата.'; }
+    else if (score === 3){ emoji = '👏'; msg = 'Неплохо! Но перечитай карточки-подсказки на слайдах 3–7, чтобы закрепить правило.'; }
+    else { emoji = '💪'; msg = 'Есть над чем поработать! Вернись к слайдам 3–7 и пройди тренажёр ещё раз — всё обязательно получится.'; }
+    document.getElementById('resEmoji').textContent = emoji;
+    document.getElementById('resScore').textContent = score + ' из 5';
+    document.getElementById('resMsg').textContent = msg;
+  }
+
+  qNext.addEventListener('click', function(){
+    if (qi < quiz.length - 1){ qi++; renderQ(); }
+    else showResult();
+  });
+  document.getElementById('qRestart').addEventListener('click', function(){
+    qi = 0; score = 0;
+    qds.forEach(function(d){ d.className = 'qd'; });
+    quizResult.classList.add('hidden');
+    quizBody.classList.remove('hidden');
+    renderQ();
+  });
+
+  /* ================= МИНИ-ИГРА «СОБЕРИ ПАРЫ» ================= */
+  var gameData = [
+    { s: 'Тишина. Роса.', t: 'Назывное' },
+    { s: 'В соседнем доме шумели всю ночь.', t: 'Неопределённо-личное' },
+    { s: 'Выбери книгу по вкусу.', t: 'Определённо-личное' },
+    { s: 'Мне не сидится на месте.', t: 'Безличное' },
+    { s: 'Любишь кататься — люби и саночки возить.', t: 'Обобщённо-личное' }
+  ];
+  var typeClasses = {
+    'Определённо-личное': 't1', 'Неопределённо-личное': 't2',
+    'Обобщённо-личное': 't3', 'Безличное': 't4', 'Назывное': 't5'
+  };
+  var sentsEl = document.getElementById('gameSents');
+  var typesEl = document.getElementById('gameTypes');
+  var gTriesEl = document.getElementById('gTries');
+  var gMsg = document.getElementById('gMsg');
+  var selSent = null, selType = null, tries = 0, matchedCount = 0, locked = false;
+
+  function shuffle(arr){
+    for (var i = arr.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  function buildGame(){
+    sentsEl.innerHTML = '';
+    typesEl.innerHTML = '';
+    selSent = null; selType = null; tries = 0; matchedCount = 0; locked = false;
+    gTriesEl.textContent = '0';
+    gMsg.className = 'quiz-feedback hidden';
+
+    gameData.forEach(function(item, i){
+      var el = document.createElement('button');
+      el.className = 'g-item g-sent';
+      el.dataset.i = i;
+      el.innerHTML = '<span>«' + item.s + '»</span>';
+      el.addEventListener('click', function(){
+        if (locked || el.classList.contains('done')) return;
+        sentsEl.querySelectorAll('.g-item').forEach(function(x){ x.classList.remove('sel'); });
+        el.classList.add('sel');
+        selSent = i;
+      });
+      sentsEl.appendChild(el);
+    });
+
+    var types = shuffle(gameData.map(function(x){ return x.t; }));
+    types.forEach(function(t){
+      var el = document.createElement('button');
+      el.className = 'g-item g-type ' + typeClasses[t];
+      el.dataset.t = t;
+      el.innerHTML = '<span class="g-dot"></span>' + t;
+      el.addEventListener('click', function(){
+        if (locked || el.classList.contains('done')) return;
+        typesEl.querySelectorAll('.g-item').forEach(function(x){ x.classList.remove('sel'); });
+        el.classList.add('sel');
+        selType = t;
+        checkPair();
+      });
+      typesEl.appendChild(el);
+    });
+  }
+
+  function checkPair(){
+    if (selSent === null || !selType) return;
+    var sentEl = sentsEl.querySelector('[data-i="' + selSent + '"]');
+    var typeEl = typesEl.querySelector('[data-t="' + selType + '"]');
+
+    if (gameData[selSent].t === selType){
+      sentEl.classList.remove('sel'); typeEl.classList.remove('sel');
+      sentEl.classList.add('done'); typeEl.classList.add('done');
+      sentEl.innerHTML = '<span>«' + gameData[selSent].s + '»</span><span class="g-ok">✓</span>';
+      matchedCount++;
+      selSent = null; selType = null;
+      if (matchedCount === gameData.length){
+        locked = true;
+        var praise = tries === 0 ? 'Идеально — ни одной ошибки! 🎯'
+                   : tries <= 2 ? 'Отличный результат! 🎉'
+                   : 'Пары собраны — практика удалась! 👍';
+        gMsg.className = 'quiz-feedback show good';
+        gMsg.innerHTML = '<b>🎉 Все пары собраны!</b> ' + praise + ' Ошибочных попыток: ' + tries + '.';
+      }
+    } else {
+      tries++;
+      gTriesEl.textContent = tries;
+      locked = true;
+      sentEl.classList.add('err'); typeEl.classList.add('err');
+      selSent = null; selType = null;
+      setTimeout(function(){
+        sentEl.classList.remove('err', 'sel');
+        typeEl.classList.remove('err', 'sel');
+        locked = false;
+      }, 480);
+    }
+  }
+
+  document.getElementById('gRestart').addEventListener('click', buildGame);
+  buildGame();
+
+  /* ================= РЕФЛЕКСИЯ ================= */
+  var reflMsgs = {
+    ok: '<b>🎉 Отлично!</b> Так держать! Закрепи успех — пройди тренажёр ещё раз или собери пары в мини-игре.',
+    almost: '<b>👍 Хорошо!</b> Загляни в раскрывающиеся карточки-подсказки на слайдах 3–7 — там все формы главного члена разложены по полочкам.',
+    again: '<b>💭 Всё в порядке!</b> Вернись к слайдам 3–7, пройди правила по шагам и снова попробуй тренажёр. У тебя всё получится!'
+  };
+  document.querySelectorAll('.reflect-btns button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var m = document.getElementById('reflectMsg');
+      m.className = 'quiz-feedback show good';
+      m.innerHTML = reflMsgs[b.dataset.r];
+    });
+  });
+
+  /* ================= СТАРТ ================= */
+  renderQ();
+  show(0);
+})();
+</script>
+</body>
+</html>
